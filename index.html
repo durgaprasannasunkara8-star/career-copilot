@@ -1218,6 +1218,66 @@ renderHistory();
     if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); }
   };
 })();
+// ---------- AI interview feedback ----------
+(function () {
+  const BOT_URL = "https://career-copilot-bot.careercopilot-app.workers.dev/";
+
+  const btn = document.createElement("button");
+  btn.textContent = "🤖 Get AI feedback";
+  const box = document.createElement("div");
+  $("vMsg").after(btn, box);
+
+  const note = t => { box.replaceChildren(); box.textContent = t; };
+
+  function show(f) {
+    const color = f.score >= 7 ? "#22c55e" : f.score >= 4 ? "#f59e0b" : "#e5484d";
+    const card = document.createElement("div");
+    card.className = "ques";
+
+    const score = document.createElement("b");
+    score.style.cssText = "font-size:26px;color:" + color;
+    score.textContent = f.score + "/10";
+    card.append(score);
+
+    [["✓ Good", f.good], ["⚠ Improve", f.improve], ["💡 Better answer", f.better]].forEach(([label, text]) => {
+      const p = document.createElement("p");
+      const b = document.createElement("b");
+      b.textContent = label + ": ";
+      p.append(b, text);
+      card.append(p);
+    });
+
+    box.replaceChildren(card);
+  }
+
+  btn.onclick = async () => {
+    const q = $("vQ").textContent.trim();
+    const a = $("vText").value.trim();
+    const code = $("chatCode").value.trim();
+
+    if (![...INTERVIEW.hr, ...INTERVIEW.tech].some(x => x[0] === q)) { note("Click 'Ask me' first to get a question."); return; }
+    if (a.length < 20) { note("Write or speak a longer answer first (at least 20 characters)."); return; }
+    if (a.length > 2000) { note("Answer is too long. Keep it under 2000 characters."); return; }
+    if (!code) { note("Type the Access code in the AI career chatbot box (below) first."); return; }
+
+    btn.disabled = true;
+    note("Checking your answer...");
+    try {
+      const res = await fetch(BOT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ mode: "feedback", question: q, answer: a, code }),
+        signal: AbortSignal.timeout(90000)
+      });
+      const data = await res.json();
+      if (!res.ok || !data.feedback) throw new Error(data.error || "No feedback");
+      show(data.feedback);
+    } catch (e) {
+      note("Could not get feedback. Try again in a minute. (" + e.message + ")");
+    }
+    btn.disabled = false;
+  };
+})();
 </script>
 
 </body>
