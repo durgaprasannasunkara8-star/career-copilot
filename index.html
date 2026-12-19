@@ -58,6 +58,25 @@ body.dark .muted,body.dark .stat span{color:#9aa3b2}
 body.dark .job a,body.dark .week a,body.dark .stat b{color:#a5b4fc}
 body.dark .prog{background:#343a4d}
 #themeBtn{margin:12px 0 0;background:#fff;color:#4f46e5}
+img,canvas,iframe{max-width:100%}
+textarea,.inp,select{max-width:100%;box-sizing:border-box}
+.card{overflow-wrap:anywhere}
+@media (max-width:768px){
+  .card{padding:14px}
+  h1{font-size:26px}
+  h2{font-size:20px}
+}
+@media (max-width:600px){
+  body{font-size:15px}
+  button{min-height:44px}
+  .inp,textarea,select{width:100%;font-size:16px}
+  .timer{font-size:30px}
+  .dash{grid-template-columns:repeat(2,1fr)}
+  #testBar{flex-wrap:wrap}
+}
+@media (max-width:380px){
+  .dash{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
