@@ -1296,6 +1296,26 @@ renderQuiz = function () {
 $("quizOut").addEventListener("change", e => {
   if (autoArmed && !testId && e.target.matches("input, select")) startTestTimer();
 });
+// ---------- Question in mock timer ----------
+(function () {
+  const all = [...INTERVIEW.hr, ...INTERVIEW.tech];
+  let last = "";
+
+  const box = document.createElement("div");
+  box.className = "ques";
+  box.textContent = "Press Start to get a question, then answer it aloud.";
+  $("timerOut").before(box);
+
+  const startWithoutQuestion = startTimer;
+  startTimer = function () {
+    if (!timerId && timeLeft >= 120) {
+      const list = all.filter(x => x[0] !== last);
+      last = list[Math.floor(Math.random() * list.length)][0];
+      box.textContent = last;
+    }
+    startWithoutQuestion();
+  };
+})();
 </script>
 
 </body>
