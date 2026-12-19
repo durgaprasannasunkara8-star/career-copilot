@@ -105,7 +105,7 @@ textarea,.inp,select{max-width:100%;box-sizing:border-box}
   <section class="card hidden" id="quizSec">
     <h2>2. Coding level test (60 questions · 120 marks)</h2>
     <div id="testBar" style="position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;background:#4f46e5;color:#fff;border-radius:10px;padding:6px 12px">
-      <b id="testTime" style="font-size:24px;font-variant-numeric:tabular-nums">30:00</b>
+      <b id="testTime" style="font-size:24px;font-variant-numeric:tabular-nums">15:00</b>
       <button id="testStart" style="background:#fff;color:#4f46e5" onclick="startTestTimer()">▶ Start test timer</button>
     </div>
     <div id="quizOut"></div>
@@ -756,7 +756,7 @@ function toggleTheme() {
   applyTheme(saved === "dark");
 })();
 // ---------- Test timer ----------
-const TEST_SECONDS = 30 * 60;
+const TEST_SECONDS = 15 * 60;
 let testId = null, testEnd = 0;
 
 function showTestTime(sec) {
